@@ -1,21 +1,27 @@
 <Solution>
   <Configurations>
     <Platform Name="Any CPU" />
+    <Platform Name="ARM" />
+    <Platform Name="ARM64" />
     <Platform Name="x64" />
+    <Platform Name="x86" />
   </Configurations>
-  <Project Path="DevLab/DevLab.csproj" Id="7b639200-ad1f-4bc4-a47a-5090e884f893">
-    <Platform Solution="*|x64" Project="x64" />
+  <Project Path="DevLab.Package/DevLab.Package.wapproj" Type="c7167f0d-bc9f-4e6e-afe1-012c56b48db5" Id="8ce9484c-15ac-4d96-8665-b05d64ce90ef">
+    <Deploy />
   </Project>
   <Project Path="DevLab.Plugin.Abstractions/DevLab.Plugin.Abstractions.csproj" Id="31bc1e69-100a-43df-af80-fd8b74801731">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
-  <Project Path="Modules/DevLab.Plugin.TextStatistics/DevLab.Plugin.TextStatistics.csproj" Id="341db383-aac7-4540-b204-f29b8d724f10">
+  <Project Path="DevLab/DevLab.csproj" Id="7b639200-ad1f-4bc4-a47a-5090e884f893">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
   <Project Path="Modules/DevLab.Plugin.DistinctLines/DevLab.Plugin.DistinctLines.csproj" Id="39d78fc4-234d-4492-a2c2-63338eed56b5">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
   <Project Path="Modules/DevLab.Plugin.Guid/DevLab.Plugin.Guid.csproj" Id="a153e048-394a-4d8a-882d-249868adc138">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Modules/DevLab.Plugin.TextStatistics/DevLab.Plugin.TextStatistics.csproj" Id="341db383-aac7-4540-b204-f29b8d724f10">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
 </Solution>
