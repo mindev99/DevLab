@@ -1,0 +1,180 @@
+﻿<Window
+    x:Class="DevLab.NewPluginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="新建插件"
+    Width="570"
+    Height="650"
+    MinWidth="470"
+    MinHeight="610"
+    FontFamily="Segoe UI, Microsoft YaHei UI"
+    ShowInTaskbar="False"
+    UseLayoutRounding="True"
+    WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <!--  生成向导的窗口级资源。  -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--  主界面共用按钮及文本样式。  -->
+                <ResourceDictionary Source="/DevLab;component/Custom/Styles/Plugins.xaml" />
+                <!--  表单输入与说明样式。  -->
+                <ResourceDictionary Source="/DevLab;component/Custom/Styles/PluginProject.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid Margin="26,20,26,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.Resources>
+            <!--  根据生成状态在编辑表单与完成说明之间切换。  -->
+            <BooleanToVisibilityConverter x:Key="VisibleWhen" />
+        </Grid.Resources>
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="0,0,4,0">
+                <StackPanel x:Name="Form" Visibility="{Binding Editing, Converter={StaticResource VisibleWhen}}">
+                    <DockPanel Margin="0,0,0,5">
+                        <Image
+                            Width="46"
+                            Height="46"
+                            Margin="0,0,14,0"
+                            RenderOptions.BitmapScalingMode="HighQuality"
+                            Source="{Binding Icon}" />
+                        <Button
+                            VerticalAlignment="Center"
+                            Command="{Binding ChooseIconCommand}"
+                            Content="选择图标…"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource Plugins.Action}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="21"
+                                FontWeight="SemiBold"
+                                Text="新建插件" />
+                            <TextBlock
+                                Margin="0,3,0,0"
+                                Style="{StaticResource Plugins.Detail}"
+                                Text="PNG 图标，建议 128 × 128，最大 1 MB" />
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Project.Label}" Text="插件名称" />
+                    <TextBox
+                        AutomationProperties.Name="插件名称"
+                        MaxLength="60"
+                        Style="{StaticResource Project.Input}"
+                        Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Style="{StaticResource Project.Label}" Text="插件 ID" />
+                            <TextBox
+                                AutomationProperties.Name="插件 ID"
+                                MaxLength="64"
+                                Style="{StaticResource Project.Input}"
+                                Text="{Binding Id, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Style="{StaticResource Project.Label}" Text="版本号" />
+                            <TextBox
+                                AutomationProperties.Name="版本号"
+                                MaxLength="23"
+                                Style="{StaticResource Project.Input}"
+                                Text="{Binding Version, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Style="{StaticResource Project.Label}" Text="所属分组" />
+                    <TextBox
+                        AutomationProperties.Name="所属分组"
+                        MaxLength="32"
+                        Style="{StaticResource Project.Input}"
+                        Text="{Binding Group, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Project.Label}" Text="功能描述" />
+                    <TextBox
+                        AutomationProperties.Name="功能描述"
+                        MaxLength="160"
+                        Style="{StaticResource Project.Input}"
+                        Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Project.Label}" Text="保存位置" />
+                    <DockPanel>
+                        <Button
+                            Command="{Binding ChooseDirectoryCommand}"
+                            Content="浏览…"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource Plugins.Action}" />
+                        <TextBox
+                            AutomationProperties.Name="保存位置"
+                            Style="{StaticResource Project.Input}"
+                            Text="{Binding Parent, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+                    <TextBlock
+                        Margin="0,7,0,0"
+                        Style="{StaticResource Plugins.Detail}"
+                        TextWrapping="Wrap">
+                        <Run Text="将新建文件夹：" /><Run Text="{Binding ProjectName, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock
+                        Margin="0,12,0,0"
+                        Style="{StaticResource Plugins.Detail}"
+                        Text="工程包含 C# 入口、XAML 面板、图标、接口库和 build.bat。创建后不会自动运行脚本。"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel x:Name="Result" Visibility="{Binding Created, Converter={StaticResource VisibleWhen}}">
+                    <Image
+                        Width="54"
+                        Height="54"
+                        Margin="0,12,0,16"
+                        HorizontalAlignment="Left"
+                        Source="{Binding Icon}" />
+                    <TextBlock
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Text="插件工程已创建" />
+                    <TextBox
+                        Margin="0,16,0,8"
+                        IsReadOnly="True"
+                        Style="{StaticResource Project.Input}"
+                        Text="{Binding Output, Mode=OneWay}"
+                        TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource Project.Step}" Text="1. 修改 Plugin.cs 中的逻辑和 Panel.xaml 中的界面。" />
+                    <TextBlock Style="{StaticResource Project.Step}" Text="2. 双击 build.bat，或在工程目录执行 dotnet build -c Release。DLL 位于 bin\Release。" />
+                    <TextBlock Style="{StaticResource Project.Step}" Text="3. 返回插件管理，选择“安装插件…”并选中生成的 DLL。" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        <TextBlock
+            Grid.Row="1"
+            MaxHeight="62"
+            Foreground="#B82917"
+            Text="{Binding Error}"
+            TextWrapping="Wrap" />
+        <StackPanel
+            Grid.Row="2"
+            Margin="0,16,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="Cancel"
+                Content="{Binding CloseText}"
+                IsCancel="True"
+                Style="{StaticResource Plugins.Action}" />
+            <Button
+                x:Name="Create"
+                Command="{Binding GenerateCommand}"
+                Content="创建工程"
+                IsDefault="True"
+                Style="{StaticResource Plugins.Primary}"
+                Visibility="{Binding Editing, Converter={StaticResource VisibleWhen}}" />
+            <Button
+                x:Name="OpenFolder"
+                Command="{Binding OpenCommand}"
+                Content="打开工程目录"
+                Style="{StaticResource Plugins.Primary}"
+                Visibility="{Binding Created, Converter={StaticResource VisibleWhen}}" />
+        </StackPanel>
+    </Grid>
+</Window>

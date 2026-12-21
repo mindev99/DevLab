@@ -1,0 +1,161 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  使用矢量绘图，避免依赖特定 Windows 版本的图标字体。  -->
+    <!--  蓝色渐变画刷：用于文档、转换箭头、时钟外圈和图像背景。  -->
+    <LinearGradientBrush x:Key="Icon.Blue" StartPoint="0.25,0" EndPoint="0.75,1">
+        <GradientStop Offset="0" Color="#42C7FF" />
+        <GradientStop Offset="1" Color="#0065D5" />
+    </LinearGradientBrush>
+    <!--  青色渐变画刷：用于转换图标的反向箭头和数据库主体。  -->
+    <LinearGradientBrush x:Key="Icon.Teal" StartPoint="0,0" EndPoint="0.7,1">
+        <GradientStop Offset="0" Color="#30E4CA" />
+        <GradientStop Offset="1" Color="#008C99" />
+    </LinearGradientBrush>
+    <!--  银灰色渐变画刷：用于房屋、锁梁和设置齿轮。  -->
+    <LinearGradientBrush x:Key="Icon.Silver" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Offset="0" Color="#D4DEE6" />
+        <GradientStop Offset="1" Color="#657481" />
+    </LinearGradientBrush>
+    <!--  金色渐变画刷：用于加密图标的锁身。  -->
+    <LinearGradientBrush x:Key="Icon.Gold" StartPoint="0,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#FFD965" />
+        <GradientStop Offset="1" Color="#EF8215" />
+    </LinearGradientBrush>
+
+    <!--  主页：橙色屋顶与银灰色房屋。  -->
+    <DrawingImage x:Key="Icon.Home">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Silver}" Geometry="M2,9 L10,2 18,9 V18 Q18,20 16,20 H4 Q2,20 2,18 Z" />
+                <GeometryDrawing Brush="#F7FAFC" Geometry="M8,20 V14 Q8,13 9,13 H11 Q12,13 12,14 V20 Z" />
+                <GeometryDrawing Brush="#F57617" Geometry="M0,9 L9,0.6 Q10,-0.3 11,0.6 L20,9 Q20.7,11.7 18,11 L10,3.5 2,11 Q-0.7,11.7 0,9" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  文本处理：带折角和文字行的蓝色文档。  -->
+    <DrawingImage x:Key="Icon.Text">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Blue}" Geometry="M2,0 H11 L16,5 V18 Q16,20 14,20 H2 Q0,20 0,18 V2 Q0,0 2,0" />
+                <GeometryDrawing Brush="#BCEBFF" Geometry="M11,0 V4 Q11,5 12,5 H16 Z" />
+                <GeometryDrawing Brush="White" Geometry="M3,7 H13 V8.5 H3 Z M3,11 H13 V12.5 H3 Z M3,15 H10 V16.5 H3 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  编码与转换：蓝色与青色双向箭头。  -->
+    <DrawingImage x:Key="Icon.Convert">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Blue}" Geometry="M0,10 V7 Q0,3 4,3 H13 V0 L19,4.5 13,9 V6 H5 Q3,6 3,8 V10 Z" />
+                <GeometryDrawing Brush="{StaticResource Icon.Teal}" Geometry="M20,8 V11 Q20,15 16,15 H7 V18 L1,13.5 7,9 V12 H15 Q17,12 17,10 V8 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  代码格式化：紫色尖括号与斜线。  -->
+    <DrawingImage x:Key="Icon.Code">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#7257CF" Geometry="M5,3 L7,5 3,9 7,13 5,15 -1,9 Z M17,3 L23,9 17,15 15,13 19,9 15,5 Z" />
+                <GeometryDrawing Brush="#AB6BE3" Geometry="M12,0 H15 L10,18 H7 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  时间与日期：蓝色表盘与时钟指针。  -->
+    <DrawingImage x:Key="Icon.Time">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Blue}" Geometry="M0,10 A10,10 0 1 1 20,10 A10,10 0 1 1 0,10" />
+                <GeometryDrawing Brush="#EBFAFF" Geometry="M2.5,10 A7.5,7.5 0 1 1 17.5,10 A7.5,7.5 0 1 1 2.5,10" />
+                <GeometryDrawing Brush="#215373" Geometry="M9,4 H11 V9.5 L15,12 14,13.5 9,10.5 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  加密与哈希：带钥匙孔的金色挂锁。  -->
+    <DrawingImage x:Key="Icon.Lock">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Silver}" Geometry="M2,10 V6 A6,6 0 0 1 14,6 V10 H11 V6 A3,3 0 0 0 5,6 V10 Z" />
+                <GeometryDrawing Brush="{StaticResource Icon.Gold}" Geometry="M2,8 H14 Q16,8 16,10 V18 Q16,20 14,20 H2 Q0,20 0,18 V10 Q0,8 2,8" />
+                <GeometryDrawing Brush="#8F460E" Geometry="M7,14 A1.8,1.8 0 1 1 9,14 V17 H7 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  数据生成：青色分层数据库。  -->
+    <DrawingImage x:Key="Icon.Data">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Teal}" Geometry="M1,3 V17 C1,21 19,21 19,17 V3 Z" />
+                <GeometryDrawing Brush="#62DFD4" Geometry="M1,3 A9,3 0 1 1 19,3 A9,3 0 1 1 1,3" />
+                <GeometryDrawing Brush="#C6FAED" Geometry="M1,7 C1,11 19,11 19,7 V8.5 C19,12.5 1,12.5 1,8.5 Z M1,12 C1,16 19,16 19,12 V13.5 C19,17.5 1,17.5 1,13.5 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  网络工具：由浅至深的无线信号图标。  -->
+    <DrawingImage x:Key="Icon.Network">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#54CCF6" Geometry="M0,5 Q10,-3 20,5 L10,16 Z" />
+                <GeometryDrawing Brush="#159EE9" Geometry="M3,8 Q10,2 17,8 L10,16 Z" />
+                <GeometryDrawing Brush="#006DD5" Geometry="M6,11.5 Q10,8 14,11.5 L10,16 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  文件工具：带标签页的黄色文件夹。  -->
+    <DrawingImage x:Key="Icon.Folder">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#DF8515" Geometry="M0,2 Q0,0 2,0 H8 L10,2 H18 Q20,2 20,4 V14 H0 Z" />
+                <GeometryDrawing Brush="#FFF2BB" Geometry="M1,4 H19 V9 H1 Z" />
+                <GeometryDrawing Geometry="M0,7 H8 L10,5.5 H20 V14 Q20,16 18,16 H2 Q0,16 0,14 Z">
+                    <GeometryDrawing.Brush>
+                        <!--  文件夹前盖使用独立的浅黄到橙黄渐变，与后盖区分。  -->
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#FFDF64" />
+                            <GradientStop Offset="1" Color="#FFB32D" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  图像与颜色：由太阳与山峰构成的风景图。  -->
+    <DrawingImage x:Key="Icon.Image">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Blue}" Geometry="M2,0 H18 Q20,0 20,2 V14 Q20,16 18,16 H2 Q0,16 0,14 V2 Q0,0 2,0" />
+                <GeometryDrawing Brush="#FFDC66" Geometry="M12.5,4.5 A2.25,2.25 0 1 1 17,4.5 A2.25,2.25 0 1 1 12.5,4.5" />
+                <GeometryDrawing Brush="#84E7D0" Geometry="M0,12 L6,5 15,16 H2 Q0,16 0,14 Z" />
+                <GeometryDrawing Brush="#145EA4" Geometry="M5,16 L14,8 20,13 V14 Q20,16 18,16 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  开发调试：深色终端与命令提示符。  -->
+    <DrawingImage x:Key="Icon.Terminal">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#33485D" Geometry="M2,0 H18 Q20,0 20,2 V14 Q20,16 18,16 H2 Q0,16 0,14 V2 Q0,0 2,0" />
+                <GeometryDrawing Brush="#7DDCFF" Geometry="M3,5 L4.5,3.5 9,8 4.5,12.5 3,11 6,8 Z" />
+                <GeometryDrawing Brush="White" Geometry="M10,11 H16 V12.5 H10 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  设置：带蓝色轴心的银灰色齿轮。  -->
+    <DrawingImage x:Key="Icon.Settings">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Silver}" Geometry="M8,0 H12 L12.6,2.4 14,3 16.3,1.9 18.1,3.7 17,6 17.6,7.4 20,8 V12 L17.6,12.6 17,14 18.1,16.3 16.3,18.1 14,17 12.6,17.6 12,20 H8 L7.4,17.6 6,17 3.7,18.1 1.9,16.3 3,14 2.4,12.6 0,12 V8 L2.4,7.4 3,6 1.9,3.7 3.7,1.9 6,3 7.4,2.4 Z" />
+                <GeometryDrawing Brush="#087ED4" Geometry="M5.5,10 A4.5,4.5 0 1 1 14.5,10 A4.5,4.5 0 1 1 5.5,10" />
+                <GeometryDrawing Brush="#EAF6FA" Geometry="M7.5,10 A2.5,2.5 0 1 1 12.5,10 A2.5,2.5 0 1 1 7.5,10" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  全部插件：由四个色块组成的应用网格，与主页图标区分。  -->
+    <DrawingImage x:Key="Icon.Plugins">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource Icon.Blue}" Geometry="M1,1 H9 V9 H1 Z M11,11 H19 V19 H11 Z" />
+                <GeometryDrawing Brush="{StaticResource Icon.Teal}" Geometry="M11,1 H19 V9 H11 Z" />
+                <GeometryDrawing Brush="#7864CE" Geometry="M1,11 H9 V19 H1 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

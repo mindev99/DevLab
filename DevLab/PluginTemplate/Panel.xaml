@@ -1,0 +1,16 @@
+﻿<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="输入文本，点击按钮将其转换为大写。" Margin="0,0,0,12" />
+        <TextBox Grid.Row="1" Padding="12" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 AcceptsReturn="True" Text="{Binding Input, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="输入" />
+        <Button Grid.Row="2" HorizontalAlignment="Left" Content="转换为大写" Padding="16,6" Margin="0,12" Command="{Binding RunCommand}" />
+        <TextBox Grid.Row="3" Padding="12" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 IsReadOnly="True" Text="{Binding Output, Mode=OneWay}" AutomationProperties.Name="输出" />
+    </Grid>
+</UserControl>

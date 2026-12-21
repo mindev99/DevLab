@@ -1,0 +1,48 @@
+﻿<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- dotnet build 使用 SDK 解析 net48 引用；桌面版 MSBuild 保留原有的目标包构建方式。 -->
+  <!-- 两种工具链使用不同的中间目录，防止桌面 MSBuild 误读 SDK 的 NuGet 还原缓存。 -->
+  <PropertyGroup Condition="'$(MSBuildRuntimeType)' != 'Core'">
+    <BaseIntermediateOutputPath>obj\desktop\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" Condition="'$(MSBuildRuntimeType)' == 'Core'" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="'$(MSBuildRuntimeType)' != 'Core'" />
+  <PropertyGroup>
+    <ProjectGuid>__GUID__</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>DevLab.Plugins.Custom</RootNamespace>
+    <AssemblyName>__PROJECT__</AssemblyName>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <TargetFramework Condition="'$(MSBuildRuntimeType)' == 'Core'">net48</TargetFramework>
+    <TargetFrameworkVersion Condition="'$(MSBuildRuntimeType)' != 'Core'">v4.8</TargetFrameworkVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>10.0</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugType Condition="'$(Configuration)' == 'Debug'">full</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="DevLab.Plugin.Abstractions">
+      <HintPath>lib\DevLab.Plugin.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Compile Include="Plugin.cs" />
+    <EmbeddedResource Include="Panel.xaml"><LogicalName>Panel.xaml</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Icon.png"><LogicalName>Icon.png</LogicalName></EmbeddedResource>
+    <None Include="build.bat" />
+    <None Include="README.md" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" Condition="'$(MSBuildRuntimeType)' == 'Core'" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" Condition="'$(MSBuildRuntimeType)' != 'Core'" />
+</Project>

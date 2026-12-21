@@ -1,0 +1,241 @@
+﻿<Window
+    x:Class="DevLab.DevLabMain"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="DevLab"
+    Icon="/DevLab;component/DevLab.ico"
+    Width="1152"
+    Height="800"
+    MinWidth="830"
+    MinHeight="570"
+    FontFamily="Segoe UI, Microsoft YaHei UI"
+    UseLayoutRounding="True"
+    WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <!--  窗口局部样式与可见性转换，不影响其他窗体。  -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--  插件分组、图标和标题。  -->
+                <ResourceDictionary Source="/DevLab;component/Custom/Styles/Navigation.xaml" />
+                <!--  工具入口、管理行和操作按钮。  -->
+                <ResourceDictionary Source="/DevLab;component/Custom/Styles/Plugins.xaml" />
+                <!--  插件搜索输入框样式。  -->
+                <ResourceDictionary Source="/DevLab;component/Custom/Styles/Search.xaml" />
+                <!--  主页头像、系统信息卡片及明细样式。  -->
+                <ResourceDictionary Source="/DevLab;component/Custom/Styles/Home.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!--  将视图模型的布尔状态转换为显示或折叠。  -->
+            <BooleanToVisibilityConverter x:Key="VisibleWhen" />
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <!--  整个账户区域作为主页入口，复用无描边按钮的悬停与按压反馈。  -->
+            <Button
+                x:Name="ProfileButton"
+                Margin="0,2,0,16"
+                Padding="2,6,4,6"
+                HorizontalContentAlignment="Stretch"
+                AutomationProperties.Name="返回主页"
+                Command="{Binding HomeCommand}"
+                Content="{Binding Home}"
+                ContentTemplate="{StaticResource Home.Profile}"
+                Cursor="Hand"
+                Style="{StaticResource Plugins.Quiet}"
+                ToolTip="返回主页" />
+            <ScrollViewer Grid.Row="1" Style="{StaticResource Navigation.ScrollViewer}">
+                <ItemsControl
+                    x:Name="ModuleNavigation"
+                    AutomationProperties.Name="插件分组"
+                    ItemTemplate="{StaticResource Navigation.GroupTemplate}"
+                    ItemsSource="{Binding Groups}"
+                    KeyboardNavigation.DirectionalNavigation="Cycle"
+                    KeyboardNavigation.TabNavigation="Once" />
+            </ScrollViewer>
+            <!--  固定在底部，不随分组列表滚动。  -->
+            <Border
+                Grid.Row="2"
+                Margin="0,12,0,0"
+                Padding="0,8,0,0"
+                BorderBrush="#18000000"
+                BorderThickness="0,1,0,0">
+                <Grid>
+                    <RadioButton
+                        x:Name="ManageButton"
+                        Command="{Binding ManageCommand}"
+                        Content="插件管理"
+                        IsChecked="{Binding Managing, Mode=OneWay}"
+                        Style="{StaticResource Navigation.Item}"
+                        Tag="{StaticResource Icon.Settings}" />
+                    <Image
+                        Width="16"
+                        Height="16"
+                        Margin="0,0,14,0"
+                        HorizontalAlignment="Right"
+                        AutomationProperties.Name="有异常插件"
+                        IsHitTestVisible="False"
+                        Source="{StaticResource Plugins.ErrorIcon}"
+                        Visibility="{Binding HasErrors, Converter={StaticResource VisibleWhen}}" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Column="1" Margin="28,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,22">
+                <StackPanel
+                    VerticalAlignment="Center"
+                    DockPanel.Dock="Right"
+                    Orientation="Horizontal"
+                    Visibility="{Binding IsHome, Converter={StaticResource VisibleWhen}}">
+                    <Button
+                        AutomationProperties.Name="刷新系统信息"
+                        Command="{Binding Home.RefreshCommand}"
+                        Style="{StaticResource Plugins.Quiet}"
+                        ToolTip="刷新系统信息">
+                        <Path
+                            Data="M15 7 A7 7 0 1 0 14.3 12 M15 2 V7 H10"
+                            Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                            StrokeEndLineCap="Round"
+                            StrokeLineJoin="Round"
+                            StrokeStartLineCap="Round"
+                            StrokeThickness="1.5" />
+                    </Button>
+                    <Button
+                        x:Name="GitHubButton"
+                        Width="Auto"
+                        Margin="0"
+                        AutomationProperties.Name="打开 GitHub"
+                        Command="{Binding Home.GitHubCommand}"
+                        Style="{StaticResource Plugins.Quiet}">
+                        <Image
+                            Width="17"
+                            Height="17"
+                            Source="{StaticResource Home.GitHub}" />
+                    </Button>
+                </StackPanel>
+                <TextBox
+                    x:Name="PluginSearchBox"
+                    Margin="12,0,4,0"
+                    AutomationProperties.Name="搜索当前分组的插件"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource Search.Field}"
+                    Tag="{Binding SearchHint}"
+                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                    ToolTip="按名称、说明或 ID 搜索，可用空格分隔多个关键词"
+                    Visibility="{Binding Browsing, Converter={StaticResource VisibleWhen}}">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Escape" Command="{Binding ClearSearchCommand}" />
+                        <KeyBinding Key="Enter" Command="{Binding OpenFirstCommand}" />
+                    </TextBox.InputBindings>
+                </TextBox>
+                <StackPanel
+                    VerticalAlignment="Center"
+                    DockPanel.Dock="Right"
+                    Orientation="Horizontal"
+                    Visibility="{Binding Managing, Converter={StaticResource VisibleWhen}}">
+                    <Button
+                        AutomationProperties.Name="刷新"
+                        Command="{Binding RefreshCommand}"
+                        Style="{StaticResource Plugins.Quiet}"
+                        ToolTip="刷新插件列表">
+                        <Path
+                            Data="M15 7 A7 7 0 1 0 14.3 12 M15 2 V7 H10"
+                            Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                            StrokeEndLineCap="Round"
+                            StrokeLineJoin="Round"
+                            StrokeStartLineCap="Round"
+                            StrokeThickness="1.5" />
+                    </Button>
+                    <Button
+                        Command="{Binding InstallCommand}"
+                        Content="安装插件…"
+                        Style="{StaticResource Plugins.Action}" />
+                    <Button
+                        Command="{Binding NewPluginCommand}"
+                        Content="＋ 新建插件"
+                        Style="{StaticResource Plugins.Primary}" />
+                </StackPanel>
+                <Button
+                    x:Name="BackButton"
+                    Margin="0,0,10,0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="返回"
+                    Command="{Binding BackCommand}"
+                    Style="{StaticResource Plugins.Quiet}"
+                    Visibility="{Binding CanGoBack, Converter={StaticResource VisibleWhen}}">
+                    <Path
+                        Data="M8 1 L1 8 8 15 M1 8 H17"
+                        Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                        StrokeEndLineCap="Round"
+                        StrokeLineJoin="Round"
+                        StrokeStartLineCap="Round"
+                        StrokeThickness="1.6" />
+                </Button>
+                <TextBlock
+                    Margin="0"
+                    FontSize="24"
+                    Style="{StaticResource Navigation.PageTitle}"
+                    Text="{Binding Title}"
+                    TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+            <ContentControl
+                x:Name="HomePage"
+                Grid.Row="1"
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                Content="{Binding Home}"
+                ContentTemplate="{StaticResource Home.Page}"
+                Visibility="{Binding IsHome, Converter={StaticResource VisibleWhen}}" />
+            <ScrollViewer
+                Grid.Row="1"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto"
+                Visibility="{Binding Browsing, Converter={StaticResource VisibleWhen}}">
+                <ItemsControl
+                    x:Name="PluginList"
+                    ItemTemplate="{StaticResource Plugins.EntryTemplate}"
+                    ItemsSource="{Binding Entries}" />
+            </ScrollViewer>
+            <DockPanel Grid.Row="1" Visibility="{Binding Managing, Converter={StaticResource VisibleWhen}}">
+                <TextBlock
+                    Margin="0,0,0,12"
+                    DockPanel.Dock="Top"
+                    FontSize="13"
+                    Opacity="0.75"
+                    Text="{Binding Summary}" />
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl
+                        x:Name="PackageList"
+                        ItemTemplate="{StaticResource Plugins.PackageTemplate}"
+                        ItemsSource="{Binding Packages}" />
+                </ScrollViewer>
+            </DockPanel>
+            <TextBlock
+                Grid.Row="1"
+                Style="{StaticResource Plugins.Empty}"
+                Text="{Binding EmptyText}"
+                Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}}" />
+            <ContentControl
+                x:Name="ModuleHost"
+                Grid.Row="1"
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                Content="{Binding ActiveView}"
+                Visibility="{Binding HasView, Converter={StaticResource VisibleWhen}}" />
+        </Grid>
+    </Grid>
+</Window>

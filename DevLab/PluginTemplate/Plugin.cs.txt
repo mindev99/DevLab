@@ -1,0 +1,25 @@
+﻿using System.Windows.Input;
+using DevLab.Plugins;
+
+[assembly: System.Reflection.AssemblyVersion("__VERSION__")]
+
+namespace DevLab.Plugins.Custom;
+
+// ID 保持不变，更新版本时只需修改上方的 AssemblyVersion。
+[DevLabPlugin("__ID__", @"__GROUP__", @"__NAME__", @"__DESCRIPTION__", IconResource = "Icon.png")]
+public sealed class Plugin : XamlPlugin
+{
+    public string Input { get; set; } = string.Empty;
+    public string Output { get; private set; } = string.Empty;
+    public ICommand RunCommand { get; }
+
+    public Plugin()
+    {
+        RunCommand = new RelayCommand(_ =>
+        {
+            // 将此处的示例逻辑替换为你的工具功能。
+            Output = string.IsNullOrWhiteSpace(Input) ? "请输入一段文本。" : Input.Trim().ToUpperInvariant();
+            Notify(nameof(Output));
+        });
+    }
+}

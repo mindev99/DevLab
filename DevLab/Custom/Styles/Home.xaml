@@ -1,0 +1,207 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:DevLab.Custom.Controls">
+    <!--  根据主页的可用宽度切换为四列或两列。  -->
+    <controls:HardwareColumnsConverter x:Key="Home.Columns" />
+    <!--  主页加载状态的显示开关。  -->
+    <BooleanToVisibilityConverter x:Key="Home.Visible" />
+    <!--  GitHub 按钮的矢量图标，后续可单独替换此资源。  -->
+    <DrawingImage x:Key="Home.GitHub">
+        <DrawingImage.Drawing>
+            <GeometryDrawing Brush="#1D2228" Geometry="M8 0 C3.58 0 0 3.58 0 8 C0 11.54 2.29 14.53 5.47 15.59 C5.87 15.66 6.02 15.42 6.02 15.21 L6.01 13.72 C3.78 14.2 3.31 12.77 3.31 12.77 C2.95 11.85 2.42 11.6 2.42 11.6 C1.69 11.1 2.47 11.11 2.47 11.11 C3.28 11.17 3.7 11.94 3.7 11.94 C4.41 13.16 5.57 12.81 6.03 12.6 C6.1 12.08 6.31 11.73 6.54 11.53 C4.76 11.33 2.9 10.64 2.9 7.58 C2.9 6.71 3.21 5.99 3.72 5.43 C3.64 5.23 3.36 4.41 3.8 3.31 C3.8 3.31 4.47 3.1 6 4.13 C6.64 3.95 7.32 3.86 8 3.86 C8.68 3.86 9.36 3.95 10 4.13 C11.53 3.1 12.2 3.31 12.2 3.31 C12.64 4.41 12.36 5.23 12.28 5.43 C12.79 5.99 13.1 6.71 13.1 7.58 C13.1 10.65 11.23 11.32 9.44 11.52 C9.73 11.77 9.99 12.26 9.99 13.01 L9.98 15.21 C9.98 15.42 10.13 15.66 10.54 15.59 C13.72 14.52 16 11.53 16 8 C16 3.58 12.42 0 8 0 Z" />
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!--  Windows 当前用户头像与账户；无照片时保留姓名首字符。  -->
+    <DataTemplate x:Key="Home.Profile">
+        <DockPanel LastChildFill="True">
+            <Grid
+                Width="48"
+                Height="48"
+                Margin="5,0,13,0">
+                <Ellipse Fill="#D2E7FB" />
+                <TextBlock
+                    x:Name="Initial"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="24"
+                    Foreground="#195586"
+                    Text="{Binding Initial}" />
+                <Ellipse>
+                    <Ellipse.Fill>
+                        <ImageBrush ImageSource="{Binding Data.Avatar}" Stretch="UniformToFill" />
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Grid>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock
+                    FontSize="15"
+                    FontWeight="SemiBold"
+                    Text="{Binding Data.DisplayName}"
+                    TextTrimming="CharacterEllipsis" />
+                <TextBlock
+                    Margin="0,2,0,0"
+                    FontSize="12"
+                    Opacity="0.76"
+                    Text="{Binding Data.Account}"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding HasPhoto}" Value="True">
+                <Setter TargetName="Initial" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+    <!--  信息卡片和独立明细行共用插件列表的云母底色和细边框。  -->
+    <Style x:Key="Home.Card" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Plugins.Surface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Plugins.CardStroke}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="7" />
+    </Style>
+    <!--  概览标签左侧的硬件线形图标。  -->
+    <Style x:Key="Home.HardwareIcon" TargetType="Path">
+        <Setter Property="Stroke" Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+        <Setter Property="StrokeThickness" Value="1.2" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="StrokeStartLineCap" Value="Round" />
+        <Setter Property="StrokeEndLineCap" Value="Round" />
+        <Setter Property="Margin" Value="0,0,7,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Label}" Value="处理器">
+                <Setter Property="Data" Value="M3 3 H15 V15 H3 Z M6 6 H12 V12 H6 Z M6 1 V3 M9 1 V3 M12 1 V3 M6 15 V17 M9 15 V17 M12 15 V17 M1 6 H3 M1 9 H3 M1 12 H3 M15 6 H17 M15 9 H17 M15 12 H17" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Label}" Value="机带 RAM">
+                <Setter Property="Data" Value="M1 4 H18 V13 H1 Z M4 7 V10 M7 7 V10 M10 7 V10 M13 7 V10 M16 7 V10 M3 13 V15 M6 13 V15 M12 13 V15 M15 13 V15" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Label}" Value="图形卡">
+                <Setter Property="Data" Value="M1 2 H3 V16 M3 4 H17 V13 H3 M7 13 V15 H13 V13 M13 8.5 A3 3 0 1 1 7 8.5 A3 3 0 1 1 13 8.5" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Label}" Value="存储">
+                <Setter Property="Data" Value="M3 1 H15 V17 H3 Z M12.5 8 A3.5 3.5 0 1 1 5.5 8 A3.5 3.5 0 1 1 12.5 8 M6 14 L10 8 M12 14 H13" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!--  四大硬件概览：长型号可换行，补充信息始终贴近卡片底部。  -->
+    <DataTemplate x:Key="Home.Hardware">
+        <Border
+            MinHeight="138"
+            Margin="5,0,5,10"
+            Padding="15,13"
+            Style="{StaticResource Home.Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Opacity="0.72" Orientation="Horizontal">
+                    <Path Style="{StaticResource Home.HardwareIcon}" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="13"
+                        Text="{Binding Label}" />
+                </StackPanel>
+                <TextBlock
+                    Grid.Row="1"
+                    Margin="0,10,0,14"
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Text="{Binding Value}"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    Grid.Row="2"
+                    FontSize="12"
+                    Opacity="0.7"
+                    Text="{Binding Detail}"
+                    TextWrapping="Wrap" />
+            </Grid>
+        </Border>
+    </DataTemplate>
+    <!--  设备信息和 Windows 信息分区标题。  -->
+    <Style x:Key="Home.Heading" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Margin" Value="0,14,0,10" />
+    </Style>
+    <!--  信息逐行展示；复制操作仅复制本行值，悬停或键盘聚焦时显示。  -->
+    <DataTemplate x:Key="Home.Row">
+        <Border
+            x:Name="Row"
+            MinHeight="46"
+            Margin="0,0,0,4"
+            Padding="16,5,9,5"
+            Style="{StaticResource Home.Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="162" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="36" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="13"
+                    Text="{Binding Label}" />
+                <TextBlock
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    FontSize="13"
+                    Opacity="0.74"
+                    Text="{Binding Value}"
+                    TextWrapping="Wrap" />
+                <Button
+                    x:Name="Copy"
+                    Grid.Column="2"
+                    Margin="0"
+                    AutomationProperties.Name="{Binding Label, StringFormat=复制{0}}"
+                    Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    CommandParameter="{Binding Value}"
+                    Opacity="0"
+                    Style="{DynamicResource Plugins.Quiet}"
+                    ToolTip="复制此项">
+                    <Path
+                        Data="M4 11 H1 V1 H11 V4 M5 5 H15 V15 H5 Z"
+                        Stroke="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
+                        StrokeLineJoin="Round"
+                        StrokeThickness="1.2" />
+                </Button>
+            </Grid>
+        </Border>
+        <DataTemplate.Triggers>
+            <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                <Setter TargetName="Copy" Property="Opacity" Value="1" />
+            </Trigger>
+            <Trigger SourceName="Copy" Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Copy" Property="Opacity" Value="1" />
+            </Trigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+    <!--  主页纵向滚动区，保留标题栏与左侧导航可见。  -->
+    <DataTemplate x:Key="Home.Page">
+        <ScrollViewer Padding="0,0,8,0" Style="{DynamicResource Navigation.ScrollViewer}">
+            <StackPanel>
+                <TextBlock
+                    Margin="0,0,0,12"
+                    Text="{Binding LoadMessage}"
+                    Visibility="{Binding ShowMessage, Converter={StaticResource Home.Visible}}" />
+                <ItemsControl
+                    Margin="-5,0"
+                    ItemTemplate="{StaticResource Home.Hardware}"
+                    ItemsSource="{Binding Data.Cards}">
+                    <ItemsControl.ItemsPanel>
+                        <!--  保持每行等宽、等高的概览卡片。  -->
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Home.Columns}}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <TextBlock Style="{StaticResource Home.Heading}" Text="设备信息" />
+                <ItemsControl ItemTemplate="{StaticResource Home.Row}" ItemsSource="{Binding Data.Device}" />
+                <TextBlock Style="{StaticResource Home.Heading}" Text="Windows 信息" />
+                <ItemsControl ItemTemplate="{StaticResource Home.Row}" ItemsSource="{Binding Data.Windows}" />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+</ResourceDictionary>

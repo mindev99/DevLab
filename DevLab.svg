@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">DevLab</title>
+  <defs>
+    <linearGradient id="host" x1="0.08" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#76A4FF"/>
+      <stop offset="0.46" stop-color="#5275EC"/>
+      <stop offset="1" stop-color="#503DB8"/>
+    </linearGradient>
+    <linearGradient id="loaded" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ACBFFF"/>
+      <stop offset="1" stop-color="#8078E9"/>
+    </linearGradient>
+    <linearGradient id="module" x1="0.12" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#BEFFF0"/>
+      <stop offset="0.52" stop-color="#6DE7D8"/>
+      <stop offset="1" stop-color="#34B9CA"/>
+    </linearGradient>
+    <linearGradient id="contacts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#63E4D4"/>
+      <stop offset="1" stop-color="#299DB7"/>
+    </linearGradient>
+  </defs>
+  <path d="M17 15 H28 Q31 15 31 18 V21 Q31 24 28 24 H17 Q13 24 13 28 V47 Q13 51 17 51 H41 Q45 51 45 47 V40 Q45 37 48 37 H51 Q54 37 54 40 V47 Q54 60 41 60 H17 Q4 60 4 47 V28 Q4 15 17 15 Z" fill="#252865"/>
+  <path d="M17 13 H28 Q31 13 31 16 V19 Q31 22 28 22 H17 Q13 22 13 26 V45 Q13 49 17 49 H41 Q45 49 45 45 V38 Q45 35 48 35 H51 Q54 35 54 38 V45 Q54 58 41 58 H17 Q4 58 4 45 V26 Q4 13 17 13 Z" fill="url(#host)"/>
+  <path d="M6 25 Q6 15 17 15 H27" fill="none" stroke="#D6E7FF" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="19" y="29" width="19" height="15" rx="4" fill="url(#loaded)"/>
+  <path d="M24 31 H33" fill="none" stroke="#E5ECFF" stroke-opacity="0.72" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="41" y="24" width="4" height="9" rx="1.5" fill="url(#contacts)"/>
+  <rect x="51" y="24" width="4" height="9" rx="1.5" fill="url(#contacts)"/>
+  <rect x="35" y="6" width="25" height="23" rx="6" fill="#24778F"/>
+  <rect x="35" y="4" width="25" height="23" rx="6" fill="url(#module)"/>
+  <path d="M37 10.5 Q37 6 42 6 H53" fill="none" stroke="#EBFFF9" stroke-opacity="0.8" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

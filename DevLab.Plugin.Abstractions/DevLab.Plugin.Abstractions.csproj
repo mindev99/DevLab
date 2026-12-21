@@ -1,0 +1,14 @@
+﻿<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\Library.props" />
+  <PropertyGroup>
+    <!-- 向导导出的 AnyCPU 插件共用此接口库，无需绑定到宿主的 x64 架构。 -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ProjectGuid>{31BC1E69-100A-43DF-AF80-FD8B74801731}</ProjectGuid>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Xml" />
+    <Compile Include="IDevLabPlugin.cs" />
+    <Compile Include="XamlPlugin.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
