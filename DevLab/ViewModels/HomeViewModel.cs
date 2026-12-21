@@ -8,7 +8,7 @@ namespace DevLab.ViewModels;
 
 internal sealed class HomeViewModel : ObservableObject
 {
-    private static readonly Uri GitHubAddress = new("https://github.com/");
+    private static readonly Uri GitHubAddress = new("https://github.com/mindev99/DevLab");
     private readonly IPluginDialogs dialogs;
 
     public SystemSnapshot Data { get; private set; } = new();
