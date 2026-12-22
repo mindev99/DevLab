@@ -48,7 +48,7 @@ msbuild DevLab.slnx /t:Build /p:Configuration=Release /p:Platform=x64
 | --- | --- |
 | [`DevLab/`](DevLab/) | WPF 宿主、主页、插件管理与工程模板 |
 | [`DevLab.Plugin.Abstractions/`](DevLab.Plugin.Abstractions/) | 插件接口、元数据特性和 XAML 面板基类 |
-| `Modules/` | 解决方案引用的本地示例工具：GUID 生成器、文本统计和文本去重 |
+| [`Plugins/`](Plugins/) | 示例插件：文件哈希、GUID 生成器、快捷目录、系统维护 |
 | [`DevLab.svg`](DevLab.svg) / [`DevLab.ico`](DevLab.ico) | 可编辑的应用图标源文件与 Windows 图标 |
 
 ## 许可证
